@@ -3717,8 +3717,8 @@ void main(){
           "--accent",
           `rgb(${f.tint.map((c) => Math.round(c * 255)).join(",")})`,
         );
-        document.title = `${f.name} · Botanical Point-Lines`;
-        if (hashIndex() !== i) history.replaceState(null, "", "#" + (i + 1)); // keep the URL in sync, no history spam
+        document.title = `JUST FOR YOU`;
+        if (hashIndex() !== i) history.replaceState(null, "", "#" + (i + 1));
         [...nameEl.children].forEach((sp, k) => {
           sp.style.transitionDelay = k * 22 + "ms";
           sp.classList.add("out");
@@ -3759,7 +3759,7 @@ void main(){
       function go(i, dir = 1) {
         i = ((i % N) + N) % N;
         if (view.k < 1) {
-          queued = [i, dir]; // finish the current bloom first, then continue
+          queued = [i, dir];
           return;
         }
         if (i === cur) return;
