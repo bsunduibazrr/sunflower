@@ -60,6 +60,25 @@
         background: rgba(255, 255, 255, 0.16);
         border-color: rgba(255, 255, 255, 0.34);
       }
+      #flower-note {
+        position: fixed;
+        top: 72px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        width: min(520px, calc(100vw - 36px));
+        box-sizing: border-box;
+        padding: 14px 20px;
+        border: 1px solid rgba(255, 220, 232, 0.22);
+        border-radius: 16px;
+        background: rgba(8, 5, 10, 0.72);
+        color: rgba(255, 241, 246, 0.94);
+        text-align: center;
+        font: 14px/1.55 system-ui, -apple-system, sans-serif;
+        backdrop-filter: blur(10px);
+        pointer-events: none;
+      }
+      #flower-note strong { display:block; margin-bottom:4px; color:#ffd3e1; font-size:16px; }
       #hint {
         position: fixed;
         left: 50%;
@@ -87,6 +106,7 @@
   </head>
   <body>
     <div id="ui"></div>
+    <div id="flower-note" aria-live="polite"></div>
     <canvas id="gl"></canvas>
     <audio
       id="bgm"
@@ -1054,17 +1074,17 @@
       }
 
       const FLOWERS = [
-        { id: "rose", label: "1. Rose", build: buildRose },
-        { id: "tulip", label: "2. Tulip", build: buildTulip },
-        { id: "lotus", label: "3. Lotus", build: buildLotus },
-        { id: "orchid", label: "4. Orchid", build: buildOrchid },
-        { id: "hydrangea", label: "5. Hydrangea", build: buildHydrangea },
-        { id: "daisy", label: "6. Daisy", build: buildDaisy },
-        { id: "columbine", label: "7. Columbine", build: buildColumbine },
-        { id: "iris", label: "8. Iris", build: buildIris },
-        { id: "peony", label: "9. Peony", build: buildPeony },
-        { id: "wisteria", label: "0. Wisteria", build: buildWisteria },
-        { id: "poppy", label: "-. Poppy", build: buildPoppy },
+        { id: "rose", label: "1. Rose", note: "Монита шиг хайрлахдаа чин сэтгэлээсээ, ойр дотнын хүмүүсээ дулаахан халамжилдаг.", build: buildRose },
+        { id: "tulip", label: "2. Tulip", note: "Энгийн атлаа өөрийн өнгө төрхтэй; Монита шиг тайван, өөртөө итгэлтэй нэгэн.", build: buildTulip },
+        { id: "lotus", label: "3. Lotus", note: "Ямар ч үед дотоод амар амгалангаа хадгалдаг, ухаалаг бас тэвчээртэй занг нь илтгэнэ.", build: buildLotus },
+        { id: "orchid", label: "4. Orchid", note: "Өвөрмөц мэдрэмж, нандин гоо үзэсгэлэнтэй; Монита шиг өөрийнхөөрөө гэрэлтдэг.", build: buildOrchid },
+        { id: "hydrangea", label: "5. Hydrangea", note: "Олон өнгө шиг баялаг сэтгэлтэй, бусдыг ойлгож чаддаг энэрэнгүй нэгэн.", build: buildHydrangea },
+        { id: "daisy", label: "6. Daisy", note: "Гэгээлэг инээмсэглэл, цайлган сэтгэлээрээ эргэн тойрныхондоо аз жаргал түгээдэг.", build: buildDaisy },
+        { id: "columbine", label: "7. Columbine", note: "Сониуч, бүтээлч, эрх чөлөөг эрхэмлэдэг Монитагийн адал явдалч талыг төлөөлнө.", build: buildColumbine },
+        { id: "iris", label: "8. Iris", note: "Хурц ухаан, зоригтой шийдвэр, ирээдүйдээ итгэх итгэлийг нь бэлгэднэ.", build: buildIris },
+        { id: "peony", label: "9. Peony", note: "Өгөөмөр, баяр баясгалантай, хайртай хүмүүсээ аз жаргалаар бялхуулдаг зан.", build: buildPeony },
+        { id: "wisteria", label: "0. Wisteria", note: "Зөөлөн дөлгөөн атлаа тэсвэртэй; Монита шиг холбоо нөхөрлөлөө нандигнадаг.", build: buildWisteria },
+        { id: "poppy", label: "-. Poppy", note: "Зоримог, хүсэл мөрөөдөлдөө үнэнч, өөрийн замаар алхахаас айдаггүй.", build: buildPoppy },
       ];
 
       const VS = `
@@ -1162,6 +1182,7 @@ void main(){
         upload(B.hair, HAIR);
         upload(B.conn, CONN);
         document.title = `${entry.label.replace(/^[^a-zA-Z]+/, "")} Point-Lines`;
+        document.getElementById("flower-note").innerHTML = `<strong>${entry.label.replace(/^[^a-zA-Z]+/, "")}</strong>${entry.note}`;
         [...ui.children].forEach((btn) =>
           btn.classList.toggle("active", btn.dataset.id === entry.id),
         );
